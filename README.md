@@ -39,3 +39,45 @@ Durante un'analisi di phishing, l'analista SOC esegue **2 controlli rapidi**:
 ### Spiegazione delle Flag utilizzate
 * **`dig +short TXT`**: `+short` restituisce solo il valore pulito del record DNS; `TXT` specifica il tipo di record testuale dove risiedono SPF e DMARC.
 * **`| grep "v=spf1"`**: la pipe (`|`) passa l'output al comando `grep`, che filtra solo la riga relativa al protocollo SPF.
+
+---
+
+## 4. Flusso di Verifica Email (Diagramma Visivo)
+
+```mermaid
+flowchart LR
+    A[Email in Arrivo] --> B{Controllo SPF}
+    B -- Pass/Fail --> C{Controllo DKIM}
+    C -- Pass/Fail --> D{Policy DMARC}
+    D -- p=none --> E[Solo Monitoraggio]
+    D -- p=quarantine --> F[Sposta in Spam]
+    D -- p=reject --> G[Blocca e Scarta]
+```
+
+## 5. Matrice Decisionale del Blue Team (SOC Playbook)
+
+| SPF | DKIM | Policy DMARC | Esito Finale | Azione dell'Analista SOC |
+| :--- | :--- | :--- | :--- | :--- |
+| ✅ `pass` | ✅ `pass` | `p=reject` | **Consegnata** | Traffico legittimo; nessuna azione richiesta. |
+| ❌ `fail` | ✅ `pass` | `p=reject` | **Consegnata** | Probabile inoltro automatico (*forwarding*); verificare allineamento DKIM. |
+| ❌ `fail` | ❌ `fail` | `p=reject` | **Bloccata** | **Spoofing confermato**; estrarre IP mittente e aggiungerlo alla blocklist. |
+| ❌ `fail` | ❌ `fail` | `p=none` | **Consegnata** | **Allerta alta**; il dominio è esposto a spoofing, segnalare al team DNS. |
+
+---
+
+## 6. Esempio Reale di Recon DNS da Terminale Linux
+
+Output ottenuto interrogando un dominio reale per verificarne la postura di sicurezza:
+
+```bash
+\$ dig +short TXT google.com | grep "v=spf1"
+"v=spf1 include:_https://google.com ~all"
+
+\$ dig +short TXT _https://google.com
+"v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
+```
+
+* **Analisi Blue Team:** Il dominio pubblica sia un record SPF (`~all`) sia una policy DMARC restrittiva (`p=reject`) con reportistica attiva (`rua=`), proteggendo gli utenti da tentativi di spoofing diretto.
+
+### Prova Esecuzione su Terminale Ubuntu
+![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
