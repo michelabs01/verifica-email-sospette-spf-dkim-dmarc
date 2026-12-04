@@ -1,10 +1,39 @@
-# 🛡️ SPF, DKIM & DMARC: Guida per Blue Team e Recruiter
+# 🛡️ SPF, DKIM & DMARC: Guida Pratica per Blue Team e Non Tecnici
 
-> **Obiettivo:** Spiegare in modo semplice (anche ai non tecnici) come funzionano **SPF**, **DKIM** e **DMARC** e come il **Blue Team / SOC** li verifica contro il phishing.
+> **Perché leggere questa guida?** Ogni giorno milioni di truffe (*Phishing* ed *Email Spoofing*) funzionano perché chiunque può falsificare il mittente di un'email (es. fingendosi una banca). Questa guida spiega — **senza gergo tecnico all'inizio** — come difendersi nella vita reale e come il **Blue Team** verifica le email.
 
 ---
 
-## 1. La Metafora Visiva (Zero gergo tecnico)
+## 1. Perché Contano nella Vita Reale (Vantaggi vs Rischi)
+
+Senza questi tre controlli, **chiunque nel mondo può inviare un'email fingendosi la tua banca o il tuo capo** (*Email Spoofing*), perché il protocollo email originale (SMTP) non verifica l'identità del mittente.
+
+| Scenario | Cosa succede al Destinatario | Impatto Aziendale e Personale |
+| :--- | :--- | :--- |
+| ✅ **Dominio Protetto** (`SPF + DKIM + DMARC p=reject`) | Le email false vengono **bloccate alla fonte** e non arrivano mai nella casella di posta. | **Zero truffe CEO Fraud / Phishing**, reputazione del brand protetta e clienti al sicuro. |
+| ⚠️ **Protezione Parziale** (`Solo SPF o DMARC p=none`) | L'email falsa **arriva comunque nella casella** (o nello spam) perché manca l'ordine di blocco. | L'utente può ancora cliccare su link malevoli o scaricare allegati infetti. |
+| ❌ **Nessuna Protezione** (Record assenti) | Chiunque può impersonare l'azienda presso fornitori, dipendenti e clienti. | **Furto di credenziali, bonifici fraudolenti** e perdita di fiducia verso il marchio. |
+
+> **Nota sui limiti (Svantaggi):** Questi protocolli proteggono l'identità del **dominio** (es. `@tuaazienda.it`), ma **non** bloccano i domini simili creati dai truffatori (*Typosquatting*, es. `@tua-azlenda.it`) né gli account legittimi compromessi: per questo serve sempre l'occhio umano del Blue Team.
+
+---
+---
+
+## 2. Caso Reale: Come Controllare un'Email Sospetta in 30 Secondi
+
+Se ricevi un'email urgente dalla tua banca o da un corriere e vuoi sapere se è vera o una truffa, puoi verificarla senza installare nulla:
+
+1. **Apri i dettagli tecnici dell'email ("Mostra originale"):**
+   * **Su Gmail:** Apri l'email -> clicca sui **tre puntini verticali (`⋮`)** in alto a destra -> **Mostra originale**.
+   * **Su Outlook:** Apri l'email -> **Altre azioni (`...`)** -> **Visualizza** -> **Visualizza origine messaggio**.
+2. **Leggi il riepilogo di sicurezza in alto:**
+   * ✅ **Email Autentica:** Vedrai **`SPF: PASS`**, **`DKIM: PASS`**, **`DMARC: PASS`**. Significa che il mittente è davvero chi dice di essere.
+   * 🚨 **Email Truffa (Spoofing):** Vedrai **`FAIL`** (oppure `SOFTFAIL` / `NONE`) accanto a SPF o DMARC, oppure l'indirizzo `From:` (Mittente) non corrisponde al dominio che ha firmato l'email.
+3. **La regola d'oro per chi non è tecnico:**
+   * Controlla sempre **ciò che viene dopo la `@`**: se l'email dice di arrivare da *Poste* o *Intesa*, ma l'indirizzo reale è `assistenza@cliente-verifica99.com`, **è phishing** anche se il logo sembra identico all'originale.
+---
+
+## 3. La Metafora Visiva (Zero gergo tecnico)
 
 Immagina l'email come una **busta cartacea** spedita da un'azienda:
 
@@ -15,8 +44,9 @@ Immagina l'email come una **busta cartacea** spedita da un'azienda:
 | **DMARC** | 🛂 **Buttafuori Aziendale** | Decide cosa fare se SPF o DKIM falliscono (*None*, *Quarantine*, *Reject*). |
 
 ---
+---
 
-## 2. Come Appaiono nei DNS (Esempi Pratici)
+## 4. Come Appaiono nei DNS (Esempi Pratici)
 
 * **Record SPF:** `v=spf1 include:_spf.google.com ip4:192.0.2.14 -all`
   * `include:` autorizza i server Google; `ip4:` autorizza un server specifico; `-all` (**Hard Fail**) blocca tutti gli altri.
@@ -26,8 +56,9 @@ Immagina l'email come una **busta cartacea** spedita da un'azienda:
   * `p=reject` scarta le email false; `pct=100` applica la regola al 100% del traffico; `rua=` invia i report al Blue Team.
 
 ---
+---
 
-## 3. Come Lavora il Blue Team / SOC (Verifica Pratica)
+## 5. Come Lavora il Blue Team / SOC (Verifica Pratica)
 
 Durante un'analisi di phishing, l'analista SOC esegue **2 controlli rapidi**:
 
@@ -41,8 +72,9 @@ Durante un'analisi di phishing, l'analista SOC esegue **2 controlli rapidi**:
 * **`| grep "v=spf1"`**: la pipe (`|`) passa l'output al comando `grep`, che filtra solo la riga relativa al protocollo SPF.
 
 ---
+---
 
-## 4. Flusso di Verifica Email (Diagramma Visivo)
+## 6. Flusso di Verifica Email (Diagramma Visivo)
 
 ```mermaid
 flowchart LR
@@ -53,8 +85,9 @@ flowchart LR
     D -- p=quarantine --> F[Sposta in Spam]
     D -- p=reject --> G[Blocca e Scarta]
 ```
+---
 
-## 5. Matrice Decisionale del Blue Team (SOC Playbook)
+## 7. Matrice Decisionale del Blue Team (SOC Playbook)
 
 | SPF | DKIM | Policy DMARC | Esito Finale | Azione dell'Analista SOC |
 | :--- | :--- | :--- | :--- | :--- |
@@ -64,8 +97,9 @@ flowchart LR
 | ❌ `fail` | ❌ `fail` | `p=none` | **Consegnata** | **Allerta alta**; il dominio è esposto a spoofing, segnalare al team DNS. |
 
 ---
+---
 
-## 6. Esempio Reale di Recon DNS da Terminale Linux
+## 8. Esempio Reale di Recon DNS da Terminale Linux
 
 Output ottenuto interrogando un dominio reale per verificarne la postura di sicurezza:
 
@@ -83,30 +117,3 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 ![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
 
 ---
-
-## 7. Perché Contano nella Vita Reale (Vantaggi vs Rischi)
-
-Senza questi tre controlli, **chiunque nel mondo può inviare un'email fingendosi la tua banca o il tuo capo** (*Email Spoofing*), perché il protocollo email originale (SMTP) non verifica l'identità del mittente.
-
-| Scenario | Cosa succede al Destinatario | Impatto Aziendale e Personale |
-| :--- | :--- | :--- |
-| ✅ **Dominio Protetto** (`SPF + DKIM + DMARC p=reject`) | Le email false vengono **bloccate alla fonte** e non arrivano mai nella casella di posta. | **Zero truffe CEO Fraud / Phishing**, reputazione del brand protetta e clienti al sicuro. |
-| ⚠️ **Protezione Parziale** (`Solo SPF o DMARC p=none`) | L'email falsa **arriva comunque nella casella** (o nello spam) perché manca l'ordine di blocco. | L'utente può ancora cliccare su link malevoli o scaricare allegati infetti. |
-| ❌ **Nessuna Protezione** (Record assenti) | Chiunque può impersonare l'azienda presso fornitori, dipendenti e clienti. | **Furto di credenziali, bonifici fraudolenti** e perdita di fiducia verso il marchio. |
-
-> **Nota sui limiti (Svantaggi):** Questi protocolli proteggono l'identità del **dominio** (es. `@tuaazienda.it`), ma **non** bloccano i domini simili creati dai truffatori (*Typosquatting*, es. `@tua-azlenda.it`) né gli account legittimi compromessi: per questo serve sempre l'occhio umano del Blue Team.
-
----
-
-## 8. Caso Reale: Come Controllare un'Email Sospetta in 30 Secondi
-
-Se ricevi un'email urgente dalla tua banca o da un corriere e vuoi sapere se è vera o una truffa, puoi verificarla senza installare nulla:
-
-1. **Apri i dettagli tecnici dell'email ("Mostra originale"):**
-   * **Su Gmail:** Apri l'email -> clicca sui **tre puntini verticali (`⋮`)** in alto a destra -> **Mostra originale**.
-   * **Su Outlook:** Apri l'email -> **Altre azioni (`...`)** -> **Visualizza** -> **Visualizza origine messaggio**.
-2. **Leggi il riepilogo di sicurezza in alto:**
-   * ✅ **Email Autentica:** Vedrai **`SPF: PASS`**, **`DKIM: PASS`**, **`DMARC: PASS`**. Significa che il mittente è davvero chi dice di essere.
-   * 🚨 **Email Truffa (Spoofing):** Vedrai **`FAIL`** (oppure `SOFTFAIL` / `NONE`) accanto a SPF o DMARC, oppure l'indirizzo `From:` (Mittente) non corrisponde al dominio che ha firmato l'email.
-3. **La regola d'oro per chi non è tecnico:**
-   * Controlla sempre **ciò che viene dopo la `@`**: se l'email dice di arrivare da *Poste* o *Intesa*, ma l'indirizzo reale è `assistenza@cliente-verifica99.com`, **è phishing** anche se il logo sembra identico all'originale.
