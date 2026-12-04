@@ -18,7 +18,7 @@ Immagina l'email come una **busta cartacea** spedita da un'azienda:
 
 ## 2. Come Appaiono nei DNS (Esempi Pratici)
 
-* **Record SPF:** `v=spf1 include:_https://google.com ip4:192.0.2.14 -all`
+* **Record SPF:** `v=spf1 include:_spf.google.com ip4:192.0.2.14 -all`
   * `include:` autorizza i server Google; `ip4:` autorizza un server specifico; `-all` (**Hard Fail**) blocca tutti gli altri.
 * **Record DKIM:** `v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A...`
   * `k=rsa` indica l'algoritmo; `p=...` è la **chiave pubblica** usata dal destinatario per verificare la firma.
@@ -34,7 +34,7 @@ Durante un'analisi di phishing, l'analista SOC esegue **2 controlli rapidi**:
 1. **Analisi Header Email (`Authentication-Results`):** verifica che tutti e tre i controlli risultino `pass` (`spf=pass dkim=pass dmarc=pass`). Se `spf=fail` e `dmarc=fail`, è **email spoofing**.
 2. **Verifica DNS da Terminale Linux (Recon):**
    * Controllo SPF: `dig +short TXT dominio.com | grep "v=spf1"`
-   * Controllo DMARC: `dig +short TXT _https://dominio.com`
+   * Controllo DMARC: `dig +short TXT _dmarc.dominio.com`
 
 ### Spiegazione delle Flag utilizzate
 * **`dig +short TXT`**: `+short` restituisce solo il valore pulito del record DNS; `TXT` specifica il tipo di record testuale dove risiedono SPF e DMARC.
@@ -71,16 +71,13 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 ```bash
 \$ dig +short TXT google.com | grep "v=spf1"
-"v=spf1 include:_https://google.com ~all"
+"v=spf1 include:_spf.google.com ~all"
 
-\$ dig +short TXT _https://google.com
+\$ dig +short TXT _dmarc.google.com
 "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
 ```
 
 * **Analisi Blue Team:** Il dominio pubblica sia un record SPF (`~all`) sia una policy DMARC restrittiva (`p=reject`) con reportistica attiva (`rua=`), proteggendo gli utenti da tentativi di spoofing diretto.
-
-### Prova Esecuzione su Terminale Ubuntu
-![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
 
 ### Prova Esecuzione su Terminale Ubuntu
 ![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
