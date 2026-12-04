@@ -81,3 +81,6 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 ### Prova Esecuzione su Terminale Ubuntu
 ![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
+
+### Prova Esecuzione su Terminale Ubuntu
+![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
