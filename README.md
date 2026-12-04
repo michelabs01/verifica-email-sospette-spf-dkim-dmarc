@@ -81,3 +81,32 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 ### Prova Esecuzione su Terminale Ubuntu
 ![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
+
+---
+
+## 7. Perché Contano nella Vita Reale (Vantaggi vs Rischi)
+
+Senza questi tre controlli, **chiunque nel mondo può inviare un'email fingendosi la tua banca o il tuo capo** (*Email Spoofing*), perché il protocollo email originale (SMTP) non verifica l'identità del mittente.
+
+| Scenario | Cosa succede al Destinatario | Impatto Aziendale e Personale |
+| :--- | :--- | :--- |
+| ✅ **Dominio Protetto** (`SPF + DKIM + DMARC p=reject`) | Le email false vengono **bloccate alla fonte** e non arrivano mai nella casella di posta. | **Zero truffe CEO Fraud / Phishing**, reputazione del brand protetta e clienti al sicuro. |
+| ⚠️ **Protezione Parziale** (`Solo SPF o DMARC p=none`) | L'email falsa **arriva comunque nella casella** (o nello spam) perché manca l'ordine di blocco. | L'utente può ancora cliccare su link malevoli o scaricare allegati infetti. |
+| ❌ **Nessuna Protezione** (Record assenti) | Chiunque può impersonare l'azienda presso fornitori, dipendenti e clienti. | **Furto di credenziali, bonifici fraudolenti** e perdita di fiducia verso il marchio. |
+
+> **Nota sui limiti (Svantaggi):** Questi protocolli proteggono l'identità del **dominio** (es. `@tuaazienda.it`), ma **non** bloccano i domini simili creati dai truffatori (*Typosquatting*, es. `@tua-azlenda.it`) né gli account legittimi compromessi: per questo serve sempre l'occhio umano del Blue Team.
+
+---
+
+## 8. Caso Reale: Come Controllare un'Email Sospetta in 30 Secondi
+
+Se ricevi un'email urgente dalla tua banca o da un corriere e vuoi sapere se è vera o una truffa, puoi verificarla senza installare nulla:
+
+1. **Apri i dettagli tecnici dell'email ("Mostra originale"):**
+   * **Su Gmail:** Apri l'email -> clicca sui **tre puntini verticali (`⋮`)** in alto a destra -> **Mostra originale**.
+   * **Su Outlook:** Apri l'email -> **Altre azioni (`...`)** -> **Visualizza** -> **Visualizza origine messaggio**.
+2. **Leggi il riepilogo di sicurezza in alto:**
+   * ✅ **Email Autentica:** Vedrai **`SPF: PASS`**, **`DKIM: PASS`**, **`DMARC: PASS`**. Significa che il mittente è davvero chi dice di essere.
+   * 🚨 **Email Truffa (Spoofing):** Vedrai **`FAIL`** (oppure `SOFTFAIL` / `NONE`) accanto a SPF o DMARC, oppure l'indirizzo `From:` (Mittente) non corrisponde al dominio che ha firmato l'email.
+3. **La regola d'oro per chi non è tecnico:**
+   * Controlla sempre **ciò che viene dopo la `@`**: se l'email dice di arrivare da *Poste* o *Intesa*, ma l'indirizzo reale è `assistenza@cliente-verifica99.com`, **è phishing** anche se il logo sembra identico all'originale.
