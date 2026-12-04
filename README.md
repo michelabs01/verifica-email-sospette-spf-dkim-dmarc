@@ -1,4 +1,4 @@
-# 🛡️ Proteggere un Dominio: Guida ai Protocolli SPF, DKIM & DMARC (Dalla Vita Reale al Blue Team)
+# 🛡️ Verifica Email Sospette e Protezione Domini: Guida ai Protocolli SPF, DKIM & DMARC (Dalla Vita Reale al Blue Team)
 
 > **Perché leggere questa guida?** Ogni giorno milioni di truffe (*Phishing* ed *Email Spoofing*) funzionano perché chiunque può falsificare il mittente di un'email (es. fingendosi una banca). Questa guida spiega — **senza gergo tecnico all'inizio** — come difendersi nella vita reale e come il **Blue Team** verifica le email.
 
