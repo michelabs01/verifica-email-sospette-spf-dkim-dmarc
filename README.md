@@ -117,9 +117,9 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 ```bash
 $ dig +short TXT google.com | grep "v=spf1"
-"v=spf1 include:_https://google.com ~all"
+"v=spf1 include:_spf.google.com ~all"
 
-$ dig +short TXT _https://google.com
+$ dig +short TXT _dmarc.google.com
 "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
 ```
 
