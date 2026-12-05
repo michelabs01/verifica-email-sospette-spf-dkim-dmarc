@@ -148,3 +148,13 @@ Vuoi testare subito i controlli DNS dal tuo terminale Linux (Ubuntu / Kali / WSL
    ```bash
    ./check_email_sec.sh google.com
    ```
+
+### 4. Analizza un Artefatto `.eml` Simulato (Triage Header da Terminale)
+
+Nella cartella `samples/` trovi un file di esempio (`phishing-ceo-fraud.eml`) che simula un attacco **CEO Fraud / Email Spoofing**. Puoi estrarre subito gli header critici da terminale senza aprire il client email:
+
+```bash
+grep -E "^(From:|Return-Path:|Received:|Authentication-Results:|spf=|dkim=|dmarc=)" samples/phishing-ceo-fraud.eml
+```
+
+* **Cosa noterai nell'output:** l'indirizzo `From:` finge di essere il CEO (`@tuaazienda.it`), ma `Return-Path` e l'IP sorgente (`198.51.100.42`) provengono da un server esterno non autorizzato (`spf=fail`, `dkim=none`, `dmarc=fail`).

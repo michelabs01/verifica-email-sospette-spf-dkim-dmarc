@@ -1,0 +1,23 @@
+Return-Path: <bounce-9921@mailer-spoof.org>
+Received: from mx1.tuaazienda.it (10.0.0.25) by mailstore.tuaazienda.it; Sat, 05 Dec 2026 10:14:22 +0100
+Received: from unknown (HELO srv-attaccante.mailer-spoof.org) (198.51.100.42)
+  by mx1.tuaazienda.it with ESMTP; Sat, 05 Dec 2026 10:14:20 +0100
+Authentication-Results: mx1.tuaazienda.it;
+  spf=fail (mx1.tuaazienda.it: domain of ceo@tuaazienda.it does not designate 198.51.100.42 as permitted sender) smtp.mailfrom=bounce-9921@mailer-spoof.org;
+  dkim=none (message not signed);
+  dmarc=fail (p=REJECT sp=REJECT dis=NONE) header.from=tuaazienda.it
+From: "Marco Rossi (CEO)" <ceo@tuaazienda.it>
+To: "Amministrazione" <contabilita@tuaazienda.it>
+Subject: URGENTE - Bonifico riservato da predisporre entro le 12:00
+Date: Sat, 05 Dec 2026 10:14:18 +0100
+Message-ID: <987654321.20261205@mailer-spoof.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+
+Ciao,
+sono in riunione fuori sede e non posso rispondere al telefono.
+Ho bisogno che predisponi subito un bonifico urgente di 14.800 EUR verso il nuovo fornitore.
+Ti mando l'IBAN appena mi confermi che sei operativo.
+
+Saluti,
+Marco Rossi
