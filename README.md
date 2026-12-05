@@ -117,14 +117,17 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 ```bash
 \$ dig +short TXT google.com | grep "v=spf1"
-"v=spf1 include:_spf.google.com ~all"
+"v=spf1 include:_https://google.com ~all"
 
-\$ dig +short TXT _dmarc.google.com
+\$ dig +short TXT _https://google.com
 "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
 ```
 
 * **Analisi Blue Team:** Il dominio pubblica sia un record SPF (`~all`) sia una policy DMARC restrittiva (`p=reject`) con reportistica attiva (`rua=`), proteggendo gli utenti da tentativi di spoofing diretto.
 
+### Prova Esecuzione su Terminale Ubuntu
+
+![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
 
 ## 9. Riproduzione Rapida del Lab (Quickstart in 30 Secondi)
 
