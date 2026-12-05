@@ -135,7 +135,7 @@ Vuoi testare subito i controlli DNS dal tuo terminale Linux (Ubuntu / Kali / WSL
 
 1. **Clona il repository ed entra nella cartella:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/michelabs01/verifica-email-sospette-spf-dkim-dmarc.git
    cd verifica-email-sospette-spf-dkim-dmarc
    ```
 
