@@ -73,6 +73,18 @@ Durante un'analisi di phishing, l'analista SOC esegue **2 controlli rapidi**:
 
 ---
 ---
+### Workflow Operativo: Cosa fa concretamente l'Analista SOC su un Ticket?
+
+Quando un utente segnala un'email sospetta (nonostante i filtri automatici del Secure Email Gateway o del SIEM come *Wazuh / Splunk / Microsoft Sentinel*), l'analista segue 4 step precisi:
+
+1. **Acquisizione dell'Artefatto (`.eml` / `.msg`):**
+   - Non si basa mai solo sullo screenshot dell'utente; recupera il sorgente completo con tutti gli header SMTP dalla quarantena del Gateway o dal client.
+2. **Triage degli Header (`Received` e `Authentication-Results`):**
+   - Legge la catena `Received` dal basso verso l'alto per isolare il **vero IP sorgente**, verifica l'allineamento tra `Return-Path` e `From:` e controlla gli esiti `spf=`, `dkim=` e `dmarc=`.
+3. **Analisi dei Falsi Positivi vs Attacchi Reali:**
+   - Distingue un *Forwarding* legittimo (`SPF=fail` ma `DKIM=pass` → `DMARC=pass`) da un tentativo di *Spoofing* (`SPF=fail` + `DKIM=fail` → `DMARC=fail`).
+4. **Contenimento e Threat Hunting sul SIEM:**
+   - Se l'attacco è confermato, estrae gli **IOC** (*IP sorgente, dominio, Message-ID*), verifica sul SIEM se altri dipendenti hanno ricevuto la stessa email, blocca l'IP/dominio sul Gateway e chiude il ticket documentando l'evidenza.
 
 ## 6. Flusso di Verifica Email (Diagramma Visivo)
 
