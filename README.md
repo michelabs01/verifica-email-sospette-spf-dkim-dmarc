@@ -116,10 +116,10 @@ flowchart LR
 Output ottenuto interrogando un dominio reale per verificarne la postura di sicurezza:
 
 ```bash
-\$ dig +short TXT google.com | grep "v=spf1"
+$ dig +short TXT google.com | grep "v=spf1"
 "v=spf1 include:_https://google.com ~all"
 
-\$ dig +short TXT _https://google.com
+$ dig +short TXT _https://google.com
 "v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com"
 ```
 
