@@ -125,7 +125,23 @@ Output ottenuto interrogando un dominio reale per verificarne la postura di sicu
 
 * **Analisi Blue Team:** Il dominio pubblica sia un record SPF (`~all`) sia una policy DMARC restrittiva (`p=reject`) con reportistica attiva (`rua=`), proteggendo gli utenti da tentativi di spoofing diretto.
 
-### Prova Esecuzione su Terminale Ubuntu
-![DNS Recon Terminal](assets/01-dns-recon-terminal.png)
 
----
+## 9. Riproduzione Rapida del Lab (Quickstart in 30 Secondi)
+
+Vuoi testare subito i controlli DNS dal tuo terminale Linux (Ubuntu / Kali / WSL)? Esegui questi 3 passaggi:
+
+1. **Clona il repository ed entra nella cartella:**
+   ```bash
+   git clone https://github.com
+   cd verifica-email-sospette-spf-dkim-dmarc
+   ```
+
+2. **Rendi eseguibile lo script di recon:**
+   ```bash
+   chmod +x check_email_sec.sh
+   ```
+
+3. **Lancia la verifica su un dominio reale:**
+   ```bash
+   ./check_email_sec.sh google.com
+   ```
